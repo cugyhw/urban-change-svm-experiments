@@ -9,7 +9,6 @@
 - [ ] Refactor selected SVM routines into documented scripts, if verified against the actual study workflow.
 - [ ] Add reproducibility notes for preprocessing and validation, clearly distinguishing any improved examples from original experiments.
 - [ ] Release other portions of feature processing or model code if review and permissions allow.
-- [ ] Provide a non-sensitive toy demonstration, if feasible without misleading readers about study reproducibility.
 
 ## Not included / not promised
 
