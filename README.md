@@ -60,6 +60,17 @@ The data schema and ordering must match this legacy format. These scripts do **n
 ## Data and code availability
 
 This repository provides **partial exploratory SVM code only**. Original third-party imagery, research-generated datasets, and the complete model implementation are not currently available through this repository. Any future extension is conditional on rights, institutional requirements, and author approval.
+## Partial Geospatial Classification Results
+
+**Status: Ongoing Updates**
+
+A subset of the research-generated geospatial classification results is provided in `SVM32_P04_results.zip`.
+
+The dataset contains spatial geometries and a selected SVM prediction field (`SVM32_P04`). Other original research attributes have been excluded.
+
+This release does not include the original Google Street View imagery, the complete processed research dataset, or the full model implementation.
+
+Additional code, documentation, and supporting materials may be released in future updates, subject to verification and applicable data-sharing permissions.
 
 ## Licensing
 
