@@ -1,46 +1,66 @@
-# Exploratory SVM code for urban redevelopment mapping
+# Urban redevelopment mapping: exploratory SVM code
 
-This repository contains **selected and sanitized code from the authors’ exploratory SVM experiments** associated with the manuscript *Mechanism-enhanced deep learning for urban redevelopment mapping*.
+![Development status](https://img.shields.io/badge/Status-Ongoing_Updates-2563EB)
+![Release scope](https://img.shields.io/badge/Release-Partial_Code_Only-6B7280)
 
-> **Scope:** partial code disclosure only. This repository is **not** a complete release of the proposed GeoAI framework, and it **cannot independently reproduce** the reported 83.67% accuracy or the paper’s spatial maps. The complete DPSM/VGG16 visual feature extraction pipeline, private feature tables, labels, processed imagery and full prediction data are **not included**.
+> [!IMPORTANT]
+> **ONGOING UPDATES | INITIAL PARTIAL CODE RELEASE**
+>
+> This repository is being maintained as an **incremental research-code release**. We intend to add more reviewed code, documentation, and, where permissions allow, supporting materials in future updates. **No release date or commitment to disclose restricted research data is implied.** Check [CHANGELOG.md](CHANGELOG.md) for the available updates.
 
-## Repository contents
+## Overview and scope
 
-| File | Purpose |
+This repository contains **selected, output-cleared exploratory SVM classification code** used during research on geographic-context-informed urban redevelopment mapping.
+
+**This is not an end-to-end reproduction package.** It does not include the complete visual feature extraction pipeline (DPSM/VGG16), private feature tables, labels, street-view imagery, or full prediction data. The repository **cannot independently reproduce** the reported study accuracy or its spatial maps.
+
+The code is shared to document *part of the classification-stage experiments*, rather than to claim that the full research system is publicly available.
+
+## Available files
+
+| File | Description |
 | --- | --- |
-| `notebooks/svm_5feature_exploratory.ipynb` | Selected original notebook branch: four positional contextual columns + `RGs_1`; min-max preprocessing; 80/20 split; RBF SVM training; grid-search example. |
-| `notebooks/svm_6feature_exploratory.ipynb` | Alternative experimental branch with four positional contextual columns + `RGs_1` and `RGs_2`. |
-| `requirements.txt` | Python packages needed to open and run the selected cells. |
-| `.gitignore` | Prevents accidental inclusion of local datasets, outputs and model binaries. |
+| `notebooks/svm_5feature_exploratory.ipynb` | A selected exploratory branch using four contextual columns and `RGs_1`, with SVM training and hyperparameter search. |
+| `notebooks/svm_6feature_exploratory.ipynb` | An alternative experimental branch with four contextual columns plus `RGs_1` and `RGs_2`. |
+| `requirements.txt` | Python package dependencies for the notebooks. |
+| `.gitignore` | Suggested exclusions for local data and generated outputs. |
+| `CHANGELOG.md` | A chronological record of published repository changes. |
+| `UPDATE_ROADMAP.md` | Tentative additions under consideration, not promises. |
 
-These two exploratory alternatives both occur in the original experimental notebook. **The available notebook alone does not establish which configuration corresponds to the final reported article result.**
+**Important:** The legacy notebook includes more than one feature configuration. The code excerpt does not establish which configuration, if any, reproduces the final evaluation reported in the associated research.
 
-## Data access and input expectations
+## Development status and future updates
 
-Study data and intermediary feature tables are not distributed here. The examples expect a locally available CSV at `../data/private_training_features.csv` relative to the `notebooks/` directory, which the user must supply under applicable data permissions. The original exploratory selection uses **zero-based column indices 46, 50, 53, and 59** plus named columns `RGs_1` (and `RGs_2` for six-feature branch). The **last column** is read as a label. Label `2` is mapped to `1` in the original cell.
+**Status: Ongoing updates planned (incremental release).**
 
-The original training table columns and ordering must match this legacy selection exactly. The notebook does not derive the contextual indicators or compute DPSM image embeddings. No example dataset is packaged, and no claim is made that third-party providers authorized public redistribution of their original data.
+This first public code package is deliberately limited. Future additions **may** include more precise input schema documentation, reviewed SVM scripts, reproducibility notes, selected feature-processing code, or other materials that can be shared lawfully and with co-author approval. See [UPDATE_ROADMAP.md](UPDATE_ROADMAP.md). Restricted image datasets and private derived tables are **not promised** for release.
 
-## Original exploratory settings and important limitations
+## Data requirements
 
-- `train_test_split(test_size=0.2, random_state=66)` on a local feature table.
-- `SVC(kernel="rbf", C=100, probability=True)`.
-- Cross-validation (`GridSearchCV` with 5 folds) for an exploratory range of `C` values.
-- **Important**: the selected legacy notebooks apply min-max scaling before the train/test split. This may leak information from hold-out data and must not be treated as a methodological endorsement or leakage-free evaluation.
-- The input feature sets and preprocessing vary across the source notebook. Predictions for the 86k image pairs and the independent 300-pair evaluation involve other private CSVs and steps not represented in this public excerpt.
-- No result values are claimed or embedded in the public notebooks; all saved execution outputs were removed.
+**No research dataset is distributed.** The notebooks expect an *authorized local* CSV at `../data/private_training_features.csv` relative to the `notebooks/` directory. The source selection assumes zero-based feature-column indices `46`, `50`, `53`, and `59`, plus named columns `RGs_1` (and `RGs_2` in the six-feature branch); the last column is treated as a label, with label `2` mapped to `1`.
 
-## Running locally (only if you already have legally accessible feature data)
+The data schema and ordering must match this legacy format. These scripts do **not** generate these features from raw street-view images or calculate DPSM embeddings. Do not upload licensed original imagery, private property information, or research data without authorization.
 
-1. `python -m pip install -r requirements.txt`
-2. Provide an **authorized** feature CSV under `data/private_training_features.csv` in your local repository checkout; this folder is ignored by Git.
-3. Open a notebook from `notebooks/` and run the cells in order.
-4. Inspect the source and feature schema carefully before interpreting outputs.
+## Implementation notes and limitations
+
+- Original experimental split: `train_test_split(test_size=0.2, random_state=66)`.
+- Exploratory classification: `SVC(kernel='rbf', C=100, probability=True)`.
+- Sample hyperparameter search: `GridSearchCV` over candidate `C` values with five-fold cross-validation.
+- **Preprocessing caveat:** These historical excerpts apply min-max normalization *before* the train/test split, which could lead to data leakage. They are supplied for documentation, not as a recommended evaluation protocol.
+- The input variables and workflows differ between exploratory branches; full predictions and independent held-out evaluation are not included.
+- All stored notebook outputs have been removed; no metrics are represented as newly verified.
+
+## Running the notebooks (requires your own authorized data)
+
+1. Install packages: `python -m pip install -r requirements.txt`.
+2. Place an authorized feature CSV in `data/private_training_features.csv` on your local machine. Do not commit it to the repository.
+3. Open either file in `notebooks/` with Jupyter and run the cells in order.
+4. Check the feature schema, preprocessing, and evaluation design before interpreting any results.
 
 ## Data and code availability
 
-This repository makes **some original exploratory SVM code** available. It does **not** make the research datasets, complete model pipeline, original Google Street View imagery or study’s derived analysis data available. The authors should describe these distinctions accurately in the manuscript’s data and code availability statement.
+This repository provides **partial exploratory SVM code only**. Original third-party imagery, research-generated datasets, and the complete model implementation are not currently available through this repository. Any future extension is conditional on rights, institutional requirements, and author approval.
 
-## License
+## Licensing
 
-No reuse license has been assigned in this starter package. Please agree with all co-authors on a license and verify permission to publish before adding a `LICENSE` file and publishing the repository.
+No open-source reuse license has been assigned to this starter package. Public visibility does **not** automatically grant reuse rights. A license may be added later after permission and co-author review.
