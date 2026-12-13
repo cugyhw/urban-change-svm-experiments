@@ -64,9 +64,9 @@ This repository provides **partial exploratory SVM code only**. Original third-p
 
 **Status: Ongoing Updates**
 
-A subset of the research-generated geospatial classification results is provided in `SVM32_P04_results.zip`.
+A subset of the research-generated geospatial classification results is provided in `urban-change-svm-experiments.zip`.
 
-The dataset contains spatial geometries and a selected SVM prediction field (`SVM32_P04`). Other original research attributes have been excluded.
+The dataset contains spatial geometries and a selected SVM prediction field (`SVM`). Other original research attributes have been excluded.
 
 This release does not include the original Google Street View imagery, the complete processed research dataset, or the full model implementation.
 
