@@ -6,7 +6,7 @@
 > [!IMPORTANT]
 > **ONGOING UPDATES | INITIAL PARTIAL CODE RELEASE**
 >
-> This repository is being maintained as an **incremental research-code release**. We intend to add more reviewed code, documentation, and, where permissions allow, supporting materials in future updates. **No release date or commitment to disclose restricted research data is implied.** Check [CHANGELOG.md](CHANGELOG.md) for the available updates.
+> This repository is being maintained as an **incremental research-code release**. We intend to add more reviewed code, documentation, and, where permissions allow, supporting materials in future updates. **No release date or commitment to disclose restricted research data is implied.**
 
 ## Overview and scope
 
